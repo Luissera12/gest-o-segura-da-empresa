@@ -11,6 +11,10 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "wasp/client/operations": path.resolve(__dirname, "./src/preview/operations.ts"),
+      "wasp/client/auth": path.resolve(__dirname, "./src/preview/auth.ts"),
+    },
   },
 });

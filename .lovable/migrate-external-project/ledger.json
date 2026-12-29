@@ -1,0 +1,26 @@
+{
+  "scope": "Frontend-only redesign of supplied PrivacyPage; no backend migration authorized",
+  "capabilities": [
+    {
+      "capability": "PrivacyPage UI and existing action handlers",
+      "source": "dados-front.zip",
+      "outcome": "Preserve original handlers and Wasp operation imports; redesign presentation",
+      "status": "verified",
+      "next_action": "Visual preview verified in dark and light themes, desktop and mobile. Five tests pass. Original action logic and permission matrix compared unchanged."
+    },
+    {
+      "capability": "Wasp runtime, authentication and live operations",
+      "source": "Imports in PrivacyPage and TenantProvider; generated Wasp SDK absent",
+      "outcome": "Not migrated or modified. Preview-only aliases reject every write rather than simulating success",
+      "status": "blocked",
+      "next_action": "Run revised PrivacyPage inside original Wasp project to verify live export, deletion and audit"
+    },
+    {
+      "capability": "Permission matrix",
+      "source": "src/core/roles.ts",
+      "outcome": "Copy without changes",
+      "status": "preserved",
+      "next_action": "Retain original runtime for production authorization"
+    }
+  ]
+}

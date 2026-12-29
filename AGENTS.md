@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Frontend preview architecture
+- Keep the redesigned Wasp PrivacyPage handlers and operation contracts intact; only presentation is in scope.
+- Map Wasp client imports to src/preview only for this standalone TanStack preview; these shims must never authenticate real users, call services, mutate data, or claim successful actions because the original Wasp runtime is not included.
+- Preserve the imported permission matrix; preview permissions do not provide production authorization.
